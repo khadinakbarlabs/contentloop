@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contentloop schedule"
+  short_description: "Schedule research runs"
+  default_prompt: "Use $schedule to run my Contentloop research every week."

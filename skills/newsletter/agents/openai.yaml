@@ -1,0 +1,4 @@
+interface:
+  display_name: "Newsletter"
+  short_description: "Weekly issue or companion post"
+  default_prompt: "Use $newsletter to draft this week's issue."

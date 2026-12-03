@@ -1,0 +1,72 @@
+{
+  "_notes": [
+    "Scheduled scan config. scripts/scan.mjs runs every enabled job and saves results to <profile home>/raw/<date>/.",
+    "Replace every <placeholder>. A job that still has one is skipped.",
+    "maxUsd caps each job: pay-per-result actors stop there, and every job also stops at timeoutSecs (default 600). maxRunUsd caps the whole scan; later jobs are skipped once it is reached.",
+    "Turn a job on or off with enabled. Check an actor's inputs on its Apify page before you add a new one."
+  ],
+  "maxRunUsd": 1.5,
+  "jobs": [
+    {
+      "name": "instagram-reels",
+      "type": "apify",
+      "actor": "apify/instagram-reel-scraper",
+      "enabled": true,
+      "maxUsd": 0.6,
+      "input": {
+        "username": ["<instagram-creator-1>", "<instagram-creator-2>"],
+        "resultsLimit": 10,
+        "onlyPostsNewerThan": "21 days",
+        "includeTranscript": true
+      }
+    },
+    {
+      "name": "tiktok",
+      "type": "apify",
+      "actor": "clockworks/tiktok-scraper",
+      "enabled": false,
+      "maxUsd": 0.3,
+      "input": {
+        "profiles": ["<tiktok-creator-1>"],
+        "resultsPerPage": 10,
+        "profileSorting": "latest",
+        "oldestPostDateUnified": "21",
+        "downloadSubtitlesOptions": "DOWNLOAD_SUBTITLES"
+      }
+    },
+    {
+      "name": "youtube-search",
+      "type": "apify",
+      "actor": "streamers/youtube-scraper",
+      "enabled": false,
+      "maxUsd": 0.2,
+      "input": {
+        "searchQueries": ["<your niche keyword>"],
+        "maxResults": 10,
+        "maxResultsShorts": 10,
+        "dateFilter": "month",
+        "sortingOrder": "views"
+      }
+    },
+    {
+      "name": "google-trends",
+      "type": "apify",
+      "actor": "apify/google-trends-scraper",
+      "enabled": true,
+      "maxUsd": 0.1,
+      "input": {
+        "searchTerms": "<term one>,<term two>,<term three>",
+        "isMultiple": true,
+        "timeRange": "today 1-m"
+      }
+    },
+    {
+      "name": "github",
+      "type": "github",
+      "enabled": false,
+      "queries": ["<your niche> plugin", "<your niche> tool"],
+      "createdWithinDays": 30,
+      "limit": 15
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contentloop podcast"
+  short_description: "Podcast episodes and clips"
+  default_prompt: "Use $podcast to plan my next episode and its show notes."

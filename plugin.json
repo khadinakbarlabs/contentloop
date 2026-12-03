@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "contentloop",
+  "version": "0.2.0",
+  "description": "An AI content team in one plugin: scheduled trend research with Apify, every major content type, packaging, post copy and a learning loop.",
+  "author": { "name": "Khadin Akbar", "url": "https://khadinakbar.com" },
+  "homepage": "https://github.com/khadinakbarlabs/contentloop",
+  "license": "MIT",
+  "keywords": ["content", "youtube", "shorts", "reels", "tiktok", "podcast", "newsletter", "carousel", "research", "apify"]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learning Loop"
+  short_description: "Lessons and 7-day stats check"
+  default_prompt: "Use $loop to run the 7-day check on my last post."

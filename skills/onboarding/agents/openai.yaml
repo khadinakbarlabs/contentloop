@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contentloop Setup"
+  short_description: "Set up or update the profile"
+  default_prompt: "Use $onboarding to set up my Contentloop profile."

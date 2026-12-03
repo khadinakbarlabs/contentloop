@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contentloop"
+  short_description: "Route any content request"
+  default_prompt: "Use $contentloop to pick the right branch for this content request."

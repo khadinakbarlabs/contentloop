@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contentloop carousel"
+  short_description: "Carousels and slide posts"
+  default_prompt: "Use $carousel to make a 7-slide carousel from this topic."

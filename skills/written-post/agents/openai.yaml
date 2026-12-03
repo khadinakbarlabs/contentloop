@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contentloop written-post"
+  short_description: "Threads, posts and articles"
+  default_prompt: "Use $written-post to turn my latest piece into an X thread and a LinkedIn post."

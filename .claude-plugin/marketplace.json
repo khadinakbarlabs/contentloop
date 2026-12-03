@@ -1,0 +1,12 @@
+{
+  "name": "contentloop",
+  "owner": { "name": "Khadin Akbar", "url": "https://khadinakbar.com" },
+  "plugins": [
+    {
+      "name": "contentloop",
+      "source": "./",
+      "description": "An AI content team in one plugin: scheduled trend research, every major content type, packaging, post copy and a learning loop.",
+      "version": "0.2.0"
+    }
+  ]
+}

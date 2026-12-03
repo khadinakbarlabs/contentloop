@@ -1,0 +1,4 @@
+interface:
+  display_name: "Packaging"
+  short_description: "Titles, covers, descriptions, tags"
+  default_prompt: "Use $packaging to write the title, description and tags."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Post Copy"
+  short_description: "Captions, pinned comments, DM kit"
+  default_prompt: "Use $distribution to write post copy for the finished short."

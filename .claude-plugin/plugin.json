@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "contentloop",
+  "displayName": "Contentloop",
+  "version": "0.2.0",
+  "description": "An AI content team in one plugin: scheduled trend research with Apify, then YouTube videos, Shorts, Reels, TikToks, podcasts, carousels, threads, blog posts and newsletters, with titles, post copy and a learning loop. It stops for your OK before anything costs money or goes public.",
+  "author": { "name": "Khadin Akbar", "url": "https://khadinakbar.com" },
+  "homepage": "https://github.com/khadinakbarlabs/contentloop",
+  "repository": "https://github.com/khadinakbarlabs/contentloop",
+  "license": "MIT",
+  "keywords": ["content", "youtube", "shorts", "reels", "tiktok", "podcast", "newsletter", "carousel", "research", "apify", "creator"],
+  "skills": "./skills/"
+}

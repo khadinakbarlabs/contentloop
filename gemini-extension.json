@@ -1,0 +1,6 @@
+{
+  "name": "contentloop",
+  "version": "0.2.0",
+  "description": "An AI content team: scheduled trend research, every major content type, packaging, post copy and a learning loop.",
+  "contextFileName": "AGENTS.md"
+}

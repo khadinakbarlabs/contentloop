@@ -1,0 +1,4 @@
+interface:
+  display_name: "Short / Reel"
+  short_description: "Make a vertical short"
+  default_prompt: "Use $short-reel to make a short about the picked topic."
