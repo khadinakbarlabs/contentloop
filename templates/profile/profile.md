@@ -34,7 +34,7 @@ Delete the rows you do not use.
 - handoff: (where progress notes go, or "none")
 
 ## Research
-- Apify: APIFY_TOKEN env var (required) / Apify MCP connector
+- Apify: APIFY_TOKEN env var (required, checked first) / also an Apify MCP connector (same six actors only)
 - schedule: off / daily / weekly (day + time) — see the schedule skill
 - spend caps: research $ per run, voice $ per piece, other $ per piece
 

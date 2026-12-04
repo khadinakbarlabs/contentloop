@@ -1,12 +1,19 @@
 {
   "name": "contentloop",
-  "owner": { "name": "Khadin Akbar", "url": "https://khadinakbar.com" },
+  "owner": {
+    "name": "Khadin Akbar",
+    "url": "https://khadinakbar.com"
+  },
+  "metadata": {
+    "description": "Contentloop: an AI content team plugin. Research with your own Apify key, then make, package and post content.",
+    "version": "0.3.0"
+  },
   "plugins": [
     {
       "name": "contentloop",
       "source": "./",
       "description": "An AI content team in one plugin: scheduled trend research, every major content type, packaging, post copy and a learning loop.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }

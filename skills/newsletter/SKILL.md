@@ -1,10 +1,6 @@
 ---
 name: newsletter
-description: >
-  Writes newsletter content from the shared topic research or from a finished video: the weekly
-  issue, or a written companion to a short or long video, with subject lines, preview text and a
-  pre-send check. Use for "newsletter issue", "this week's newsletter", "write this up for the
-  newsletter", "turn the video into a post", "subject lines".
+description: 'Writes newsletter content from the shared topic research or from a finished video: the weekly issue, or a written companion to a short or long video, with subject lines, preview text and a pre-send check. Use for "newsletter issue", "this week''s newsletter", "write this up for the newsletter", "turn the video into a post", "subject lines".'
 ---
 
 # Contentloop: newsletter

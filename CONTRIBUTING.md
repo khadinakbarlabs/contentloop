@@ -5,7 +5,7 @@ Thanks for helping. Contentloop is plain Markdown skills plus two small Node scr
 ## Good contributions
 - A new short or long-video format, with a script shape, shots and checks (add a file under `skills/<branch>/references/`).
 - A new content type as its own skill (`skills/<name>/SKILL.md` + `agents/openai.yaml`), and a row in the router table.
-- A verified Apify actor input for a new platform in `skills/research/references/trend-scan.md` and `templates/profile/scan.json`. Check the actor's input schema and price first and say the date.
+- Better inputs for the six Contentloop actors in `skills/research/references/trend-scan.md` and `templates/profile/scan.json`. Check the actor's input schema and price first and say the date. Contentloop only runs `khadinakbar/*` actors listed in `ALLOWED_ACTORS` (`scripts/lib.mjs`); a pull request that adds another scraper will not be merged.
 - Fixes for agents that read the skills wrong.
 
 ## Rules
@@ -18,6 +18,7 @@ Thanks for helping. Contentloop is plain Markdown skills plus two small Node scr
 ## Before you open a pull request
 ```bash
 node --check scripts/*.mjs
+node --test tests/*.test.mjs
 node scripts/scan.mjs --dry-run --config templates/profile/scan.json
 ```
 Then describe what you changed and how you tested it with a real agent.

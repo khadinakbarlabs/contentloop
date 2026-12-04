@@ -1,10 +1,6 @@
 ---
 name: carousel
-description: >
-  Makes carousels and slide posts for Instagram, LinkedIn and TikTok photo mode, plus quote
-  cards and one-page infographics: slide plan, copy, HTML slides rendered to PNG (or a brief
-  for a design tool), and the caption. Use for "carousel", "slides post", "LinkedIn
-  document post", "infographic", "quote card", "turn this into slides".
+description: 'Makes carousels and slide posts for Instagram, LinkedIn and TikTok photo mode, plus quote cards and one-page infographics: slide plan, copy, HTML slides rendered to PNG (or a brief for a design tool), and the caption. Use for "carousel", "slides post", "LinkedIn document post", "infographic", "quote card", "turn this into slides".'
 ---
 
 # Contentloop: carousel

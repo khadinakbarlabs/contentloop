@@ -1,11 +1,6 @@
 ---
 name: onboarding
-description: >
-  First-run setup and later updates for Contentloop: checks the Apify API key first, then asks
-  about channels, content types, niche, sources, voice, how pieces get made, stops, spend caps
-  and the research schedule, and saves a private profile every branch reads. Use when no
-  Contentloop profile exists, or the user says "set up Contentloop", "add a creator to my
-  sources", "change my spend cap", "change my schedule", "update my profile", "add a topic".
+description: 'First-run setup and later updates for Contentloop: gets and checks the Apify API key first, then asks about channels, content types, niche, sources, voice, how pieces get made, stops, spend caps and the research schedule, and saves a private profile every branch reads. Use when no Contentloop profile exists, or the user says "set up Contentloop", "add a creator to my sources", "change my spend cap", "change my schedule", "update my profile", "add a topic".'
 ---
 
 # Contentloop: onboarding and profile
@@ -14,17 +9,17 @@ Profile home = `$CONTENTLOOP_HOME` if set, else `~/.contentloop/`. Templates: `<
 
 ## Step 0: the Apify key (required before anything else)
 
-Contentloop's research runs on Apify. Set it up before any other question.
+Contentloop's research runs on Apify, using six Apify actors made for it (listed in `research/references/trend-scan.md`). The user's own Apify key pays for them. Set it up before any other question, every time onboarding runs.
 
 1. Run `node <plugin root>/scripts/check-setup.mjs`.
 2. Apify line OK → say "Your Apify key works" and go on.
 3. Apify line NEED → explain in plain words, then wait:
-   - Apify is the service that collects public posts, trends and transcripts for research. New accounts get free monthly credit; a normal weekly scan costs well under $2.
+   - Apify is the service that collects public posts, trends and transcripts for research. New accounts get free monthly credit. The default weekly scan is capped at $1.00, because every job and the whole scan have dollar caps.
    - Sign up: https://apify.com?fpr=khadin (affiliate link; plain https://apify.com works too).
    - Copy the key from Apify Console → Settings → API & Integrations.
    - Save it in a shell profile (`export APIFY_TOKEN="…"`) or in `<profile home>/.env` with `chmod 600`. Scheduled scans need the `.env` file, because timers do not read the shell profile.
    - **Do not paste the key into this chat.** If the user pastes it anyway: do not repeat it, do not write it into any file for them, tell them to save it themselves and rotate it in Apify Console.
-4. Re-run the check. Continue only when the Apify line is OK, or the session has a working Apify MCP connector (then note `Apify: MCP connector` in the profile; scheduled scans still need `APIFY_TOKEN`).
+4. Re-run the check. Continue only when the Apify line is OK. An Apify MCP connector does not replace this step: the key must be set and working first.
 
 In a sandboxed app that cannot read the home folder (for example Cowork), put the profile folder in the working folder and set `CONTENTLOOP_HOME` to it.
 
@@ -39,8 +34,8 @@ Ask in short rounds: at most 4 questions each, choices where possible, the recom
 4. Workspace folder for projects and finished files.
 
 **Round 2, inspiration**
-5. Creators to watch per platform (3–10 is plenty), plus podcasts, blogs or newsletters.
-6. Search terms for Google Trends (up to 5) and YouTube, and GitHub searches if the niche is technical.
+5. Instagram creators and YouTube channels to watch (3–10 is plenty), plus podcasts, blogs or newsletters.
+6. Search terms for Google Trends (up to 5), YouTube and TikTok (TikTok is searched by keyword or hashtag, not by creator), and GitHub searches if the niche is technical.
 7. Where topics come from per content type: research, or the user's own backlog.
 
 **Round 3, voice and look**
@@ -60,7 +55,7 @@ Ask in short rounds: at most 4 questions each, choices where possible, the recom
 |---|---|
 | `profile.md` | the answers, laid out like the template |
 | `sources.md` | creators, search terms, podcasts, newsletters, GitHub queries, with dates |
-| `scan.json` | from the template, filled from `sources.md`; jobs without sources set to `"enabled": false` |
+| `scan.json` | from the template, filled from `sources.md`; jobs without sources set to `"enabled": false`. Keep each job's `actor` as it is in the template: no other actors are allowed |
 | `backlog.md` | the user's own topics: idea, researching, scripted, published |
 | `content-map.md` | past pieces found in the workspace: type, format, folder |
 | `lessons.md` | starts empty |

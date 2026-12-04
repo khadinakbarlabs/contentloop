@@ -1,11 +1,6 @@
 ---
 name: schedule
-description: >
-  Turns on research that runs by itself: a daily or weekly scan of the user's creators,
-  trends and searches with Apify, then an AI analysis that leaves a ready topic list. Works
-  with the host's scheduled tasks (Claude desktop, Codex), or with cron / launchd on any
-  computer. Use for "run research every Monday", "schedule the scan", "daily trends",
-  "automate my research", "stop the schedule", "is my schedule running".
+description: 'Turns on research that runs by itself: a daily or weekly scan of the user''s creators, trends and searches with Apify, then an AI analysis that leaves a ready topic list. Works with the host''s scheduled tasks (Claude desktop, Codex), or with cron / launchd on any computer. Use for "run research every Monday", "schedule the scan", "daily trends", "automate my research", "stop the schedule", "is my schedule running".'
 ---
 
 # Contentloop: schedule

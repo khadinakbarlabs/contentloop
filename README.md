@@ -28,23 +28,43 @@ It works in Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode and
 
 You don't need to remember skill names. Say what you want ("make a short about this", "turn my last video into a thread and a carousel") and the `contentloop` front door picks the right skill.
 
-## Before you start: an Apify key (required)
+## Step 1: add your Apify API key
 
-Contentloop's research runs on [Apify](https://apify.com?fpr=khadin), a service that collects public posts, transcripts and trends. **Research and scheduled scans will not run without a key.**
+Do this first. Contentloop will not do anything else until your key works.
 
-1. Make an account at [apify.com](https://apify.com?fpr=khadin). The free plan includes monthly credit.
+Contentloop finds trends with [Apify](https://apify.com?fpr=khadin), a service that collects public posts, transcripts and search trends. You use **your own** Apify account, so you only pay for what you run, and you can see every charge in your Apify Console.
+
+1. Make an account at [apify.com](https://apify.com?fpr=khadin). The free plan comes with monthly credit.
 2. Copy your key: Apify Console → Settings → API & Integrations.
 3. Save it on your computer, **not in an AI chat**:
    ```bash
    echo 'export APIFY_TOKEN="paste-your-key-here"' >> ~/.zshrc   # or ~/.bashrc
    ```
-   For scheduled scans, also put `APIFY_TOKEN=...` in `~/.contentloop/.env` and run `chmod 600 ~/.contentloop/.env`.
+   For research on a timer, also put `APIFY_TOKEN=...` in `~/.contentloop/.env` and run `chmod 600 ~/.contentloop/.env`.
 4. Check it:
    ```bash
    node scripts/check-setup.mjs
    ```
+   It asks Apify if the key works. It never prints your key. When it says "Ready", you're set.
 
-**What it costs:** a weekly scan of about 7 creators with transcripts plus Google Trends cost $0.30 in our test. Every job has a hard dollar cap in `scan.json`, and the whole run has one too.
+Your AI agent runs this check at the start of every session too. If the key is missing or wrong, it stops and helps you fix it.
+
+### The six Apify actors Contentloop uses
+
+Contentloop only runs these six actors, made by Khadin Akbar for this kind of research. The list is built into the code (`scripts/lib.mjs`), and any other actor is refused.
+
+| Actor | What it gets you | Price per result (Apify Free plan, checked 2026-12-04) |
+|---|---|---|
+| [Instagram Reels Scraper](https://apify.com/khadinakbar/instagram-reels-scraper?fpr=khadin) | Reels from creators you watch: plays, likes, comments, caption | $0.0015 per reel |
+| [TikTok Video Search Scraper](https://apify.com/khadinakbar/tiktok-video-search-scraper?fpr=khadin) | TikTok videos for a keyword or hashtag, with views and likes | $0.0005 per video |
+| [YouTube Shorts Scraper](https://apify.com/khadinakbar/youtube-shorts-scraper?fpr=khadin) | Shorts for a keyword or channel, with views and transcripts | $0.02 per Short, plus $0.005 per transcript |
+| [YouTube Transcript Extractor](https://apify.com/khadinakbar/youtube-transcript-extractor?fpr=khadin) | Long videos: what was said, plus views and dates | $0.005 per transcript |
+| [Google Trends Scraper](https://apify.com/khadinakbar/google-trends-scraper?fpr=khadin) | Searches that are rising fast for your terms | $0.003 per row |
+| [GitHub Deep Scraper](https://apify.com/khadinakbar/github-deep-scraper?fpr=khadin) | New projects getting stars fast (for tech niches) | $0.00015 per repo |
+
+Each actor also charges a tiny start fee. Paid Apify plans pay the same or less. Prices can change; the actor pages show today's price.
+
+**What it costs:** every job in your `scan.json` has a dollar cap, and the whole scan has one too. With the starting settings, one scan is capped at **$1.00** (Apify stops each job at its cap). Most jobs start switched off, so a first scan (Instagram + Google Trends) is capped at $0.40.
 
 ## Install
 
@@ -79,7 +99,7 @@ Tell your agent:
 
 > Set up Contentloop for my channel.
 
-It checks your Apify key, then asks a few short rounds of questions (at most 4 at a time): your niche, your channels, creators you look up to, how you make videos (film yourself, code-built, or an editor), your spend caps, and whether research should run on a schedule. Your answers go into a **private profile** at `~/.contentloop/`. Nothing personal is ever written into the plugin.
+It checks your Apify key first (Step 1), then asks a few short rounds of questions (at most 4 at a time): your niche, your channels, creators you look up to, how you make videos (film yourself, code-built, or an editor), your spend caps, and whether research should run on a schedule. Your answers go into a **private profile** at `~/.contentloop/`. Nothing personal is ever written into the plugin.
 
 Then try:
 
@@ -95,7 +115,7 @@ Then try:
 
 The `schedule` skill sets it up with whatever your computer and agent support: Claude desktop scheduled tasks, Codex automations, or cron / launchd. Each run does two things:
 
-1. `scripts/scan.mjs` scrapes your sources with Apify. No AI needed, safe for timers, stops at your dollar caps.
+1. `scripts/scan.mjs` checks your key, then runs the six actors on your sources. No AI needed, safe for timers, stops at your dollar caps.
 2. Your agent reads the results and writes `_research/latest.md` with the top topics.
 
 A timer never posts, renders or buys anything. Try it by hand first:
@@ -110,9 +130,16 @@ node scripts/scan.mjs             # run it now
 - **Stops for your OK** at the topic, the script, the final file and before anything is posted.
 - **Drafts only.** Nothing is posted, sent or scheduled on a platform without your yes for that post.
 - **Spend caps** per scan, per job and per piece. Every paid step is logged in `costs.csv`.
+- **Only six scrapers.** Research runs only the six Apify actors above. Anything else is refused.
 - **True claims only.** Real results are marked [REAL], examples [EXAMPLE]. No "trends" from the AI's memory.
 - **Privacy checks** on screenshots and drafts. Keys never go in a chat, a profile or the repo.
 - **Resume anywhere.** Every piece has a `STATUS.md`, so a new session or a different agent can pick up where the last one stopped.
+
+## What Contentloop sends, and where
+
+- **To Apify only** (`api.apify.com`): your `APIFY_TOKEN`, one key check (`GET /users/me`), and the runs you allow: the actor name, its inputs from your `scan.json` (creator names, search terms) and a dollar cap. Results come back from Apify and are saved on your computer in `~/.contentloop/raw/`.
+- **Nowhere else.** The scripts make no other network calls, collect no usage data, and never print your key.
+- **What your AI agent does** (reading public pages, writing files) happens in your own agent session, under its own rules.
 
 ## Make videos your way
 
@@ -128,7 +155,8 @@ Set `make` in your profile:
 
 ```
 skills/            one folder per skill (SKILL.md + references/ + agents/openai.yaml)
-scripts/           check-setup.mjs (key check), scan.mjs (scheduled scans), lib.mjs
+scripts/           check-setup.mjs (key check), scan.mjs (scheduled scans), lib.mjs (allowed actors)
+tests/             npm test
 templates/profile/ starting files for your private profile, including scan.json
 AGENTS.md          instructions for any AI agent
 .claude-plugin/    Claude Code plugin + marketplace
@@ -153,13 +181,13 @@ Set `CONTENTLOOP_HOME` to keep the profile somewhere else (for example inside a 
 
 **Which niches does it work for?** Any. The examples lean toward tech and AI tools, but the formats (stories, how-tos, before/after, myth vs fact, lists) work everywhere.
 
-**Can I use it without Apify?** The writing, packaging and post-copy skills work on your own topics, but research and scheduled scans need the key, and setup asks for it first.
+**Can I use it without Apify?** No. Adding your Apify key is Step 1, and Contentloop waits until it works.
 
-**Where's my data?** On your computer, in `~/.contentloop/` and your workspace. The plugin sends your Apify key only to Apify.
+**Where's my data?** On your computer, in `~/.contentloop/` and your workspace. Scrape requests go to Apify with your own key, and the results are saved on your computer. The plugin sends your key only to Apify.
 
 ## Contributing
 
-New formats, content types and verified scraper inputs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+New formats, content types and better inputs for the six actors are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

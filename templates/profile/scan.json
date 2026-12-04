@@ -1,72 +1,99 @@
 {
   "_notes": [
     "Scheduled scan config. scripts/scan.mjs runs every enabled job and saves results to <profile home>/raw/<date>/.",
+    "Contentloop only runs the khadinakbar/* actors listed in scripts/lib.mjs (ALLOWED_ACTORS). Any other actor stops the scan.",
     "Replace every <placeholder>. A job that still has one is skipped.",
-    "maxUsd caps each job: pay-per-result actors stop there, and every job also stops at timeoutSecs (default 600). maxRunUsd caps the whole scan; later jobs are skipped once it is reached.",
-    "Turn a job on or off with enabled. Check an actor's inputs on its Apify page before you add a new one."
+    "maxUsd caps each job: the actor stops charging there, and every job also stops at timeoutSecs (default 600). maxRunUsd caps the whole scan; later jobs are skipped once it is reached.",
+    "\"$daysAgo:30\" in an input becomes the date 30 days ago when the scan runs.",
+    "Turn a job on or off with enabled. Inputs match each actor's input schema as of 2026-12-04."
   ],
-  "maxRunUsd": 1.5,
+  "maxRunUsd": 1.0,
   "jobs": [
     {
       "name": "instagram-reels",
       "type": "apify",
-      "actor": "apify/instagram-reel-scraper",
+      "actor": "khadinakbar/instagram-reels-scraper",
       "enabled": true,
-      "maxUsd": 0.6,
+      "maxUsd": 0.2,
       "input": {
-        "username": ["<instagram-creator-1>", "<instagram-creator-2>"],
-        "resultsLimit": 10,
-        "onlyPostsNewerThan": "21 days",
-        "includeTranscript": true
+        "usernames": ["<instagram-creator-1>", "<instagram-creator-2>"],
+        "maxReelsPerSource": 15,
+        "onlyReelsNewerThan": "21 days",
+        "sortBy": "plays"
       }
     },
     {
-      "name": "tiktok",
+      "name": "tiktok-search",
       "type": "apify",
-      "actor": "clockworks/tiktok-scraper",
+      "actor": "khadinakbar/tiktok-video-search-scraper",
+      "enabled": false,
+      "maxUsd": 0.1,
+      "input": {
+        "searchQueries": ["<your niche keyword>"],
+        "maxResultsPerQuery": 30,
+        "datePosted": "this-month",
+        "sortBy": "most-liked",
+        "region": "US"
+      }
+    },
+    {
+      "name": "youtube-shorts",
+      "type": "apify",
+      "actor": "khadinakbar/youtube-shorts-scraper",
       "enabled": false,
       "maxUsd": 0.3,
       "input": {
-        "profiles": ["<tiktok-creator-1>"],
-        "resultsPerPage": 10,
-        "profileSorting": "latest",
-        "oldestPostDateUnified": "21",
-        "downloadSubtitlesOptions": "DOWNLOAD_SUBTITLES"
+        "searchQueries": ["<your niche keyword>"],
+        "maxResults": 10,
+        "publishedAfter": "30 days",
+        "includeTranscripts": true,
+        "transcriptLanguage": "en"
       }
     },
     {
-      "name": "youtube-search",
+      "name": "youtube-videos",
       "type": "apify",
-      "actor": "streamers/youtube-scraper",
+      "actor": "khadinakbar/youtube-transcript-extractor",
       "enabled": false,
-      "maxUsd": 0.2,
+      "maxUsd": 0.1,
       "input": {
-        "searchQueries": ["<your niche keyword>"],
+        "searchQuery": "<your niche keyword>",
         "maxResults": 10,
-        "maxResultsShorts": 10,
-        "dateFilter": "month",
-        "sortingOrder": "views"
+        "language": "en",
+        "includeMetadata": true,
+        "outputFormat": "plain_text"
       }
     },
     {
       "name": "google-trends",
       "type": "apify",
-      "actor": "apify/google-trends-scraper",
+      "actor": "khadinakbar/google-trends-scraper",
       "enabled": true,
-      "maxUsd": 0.1,
+      "maxUsd": 0.2,
       "input": {
-        "searchTerms": "<term one>,<term two>,<term three>",
-        "isMultiple": true,
-        "timeRange": "today 1-m"
+        "keywords": ["<term one>", "<term two>", "<term three>"],
+        "geo": "",
+        "timeframe": "today 1-m",
+        "dataTypes": ["related_queries"],
+        "maxResults": 60
       }
     },
     {
       "name": "github",
-      "type": "github",
+      "type": "apify",
+      "actor": "khadinakbar/github-deep-scraper",
       "enabled": false,
-      "queries": ["<your niche> plugin", "<your niche> tool"],
-      "createdWithinDays": 30,
-      "limit": 15
+      "maxUsd": 0.05,
+      "input": {
+        "mode": "repo-search",
+        "queries": ["<your niche> plugin", "<your niche> tool"],
+        "createdAfter": "$daysAgo:30",
+        "sort": "stars",
+        "order": "desc",
+        "excludeForks": true,
+        "maxResultsPerTarget": 15,
+        "maxResults": 30
+      }
     }
   ]
 }

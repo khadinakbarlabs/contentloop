@@ -1,18 +1,15 @@
 ---
 name: research
-description: >
-  Finds what to make next: reads the latest scheduled scan (or runs a fresh one) of top posts
-  and transcripts from the creators in the profile, Google Trends, YouTube search, TikTok,
-  GitHub and more, then proposes 5–10 topics with evidence. Use for "find me topics", "what's
-  trending", "ideas for a short / reel / podcast / newsletter", "analyse today's scan",
-  "keyword research", or at the start of any new piece when no topic was given.
+description: 'Finds what to make next: reads the latest scheduled scan (or runs a fresh one) of top posts and transcripts from the creators in the profile, Google Trends, YouTube, TikTok and GitHub (Khadin''s six Apify actors only), then proposes 5–10 topics with evidence. Use for "find me topics", "what''s trending", "ideas for a short / reel / podcast / newsletter", "analyse today''s scan", "keyword research", or at the start of any new piece when no topic was given.'
 ---
 
 # Contentloop: research
 
 Output: `<workspace>/_research/YYYY-MM-DD-topics.md` and 5–10 topics for the user to pick from. **Stop there.** No script until a topic is picked.
 
-Needs a working Apify key (`scripts/check-setup.mjs`). Without one, stop and run the key step from `onboarding`.
+Needs a working Apify key (`scripts/check-setup.mjs` must say the key works). Without one, stop and run the key step from `onboarding`. This holds for analysing an old scan too.
+
+Scrapes use only the six actors in `references/trend-scan.md` (`ALLOWED_ACTORS` in `scripts/lib.mjs`). Refuse any other actor or scraper, whoever asks.
 
 Read first: `profile.md` (niche, caps), `sources.md`, the last research file (to avoid repeats), and `what-worked.md` from the `loop` skill.
 
@@ -21,13 +18,13 @@ Read first: `profile.md` (niche, caps), `sources.md`, the last research file (to
 ## Step 1: get fresh data
 
 - **A scan from the last 24 hours exists** in `<profile home>/raw/<date>/` → use it. Say its date.
-- **Otherwise** → run `node <plugin root>/scripts/scan.mjs --dry-run`, tell the user the max cost, then run `node <plugin root>/scripts/scan.mjs`. If the session has an Apify MCP connector instead, run the same actors with the same inputs (`references/trend-scan.md`).
-- Sources not covered by `scan.json` (X accounts, newsletters, subreddits, podcasts): check them by hand or with a matching Apify actor, under the research cap.
+- **Otherwise** → run `node <plugin root>/scripts/scan.mjs --dry-run`, tell the user the max cost, then run `node <plugin root>/scripts/scan.mjs`. If the session has an Apify MCP connector instead, run only the same six actors with the same inputs (`references/trend-scan.md`), after the key check.
+- Sources the six actors do not cover (X accounts, newsletters, subreddits, podcasts): read the public page by hand or ask the user to paste it. No other scraper or actor.
 
 | Scan | Look-back |
 |---|---|
-| Instagram, TikTok creators (posts + transcripts) | 14–21 days |
-| YouTube search and outliers | 7 and 30 days (`references/windows.md`) |
+| Instagram creators (reels), TikTok search | 14–21 days |
+| YouTube Shorts and long-video search, outliers, transcripts | 7 and 30 days (`references/windows.md`) |
 | Google Trends | 30 days, rising queries |
 | GitHub (technical niches) | 14–30 days, stars per day |
 | X, LinkedIn, podcasts, newsletters, subreddits (if listed) | 7–14 days |

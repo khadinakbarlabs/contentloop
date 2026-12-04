@@ -1,11 +1,6 @@
 ---
 name: long-video
-description: >
-  Makes a long YouTube video from a topic: intake questions, keyword and competitor research,
-  story and outline, then a filming plan, a section-by-section code-built video (HyperFrames
-  or Remotion) or an editor brief, full review and delivery. Stops for approval at each gate.
-  Use for "new video", "next episode", "tutorial video", "video essay", "make a video about
-  <topic>", or a topic taken from the backlog.
+description: 'Makes a long YouTube video from a topic: intake questions, keyword and competitor research, story and outline, then a filming plan, a section-by-section code-built video (HyperFrames or Remotion) or an editor brief, full review and delivery. Stops for approval at each gate. Use for "new video", "next episode", "tutorial video", "video essay", "make a video about X", or a topic taken from the backlog.'
 ---
 
 # Contentloop: long video
@@ -46,7 +41,7 @@ Defaults: standalone video, English, 9–11 min, 1920×1080 build, 4K delivery, 
 ## Phase 1: Research (before any outline; subagents in parallel are fine)
 
 - **Keywords:** YouTube autocomplete and volume signals; pick the head term the title starts with. The `research` skill's keyword lane has the banks.
-- **Competitors:** top 15–20 videos from the last 12 months, ranked by views per subscriber per day with fresh subscriber counts. Transcripts of the top 8–12. Record length, hook (first 30 s), when the first tool appears, roadmap timing, calls to action, what comments say is missing.
+- **Competitors:** top 15–20 videos from the last 12 months, ranked by views per subscriber per day with fresh subscriber counts. Find them and get transcripts of the top 8–12 with `khadinakbar/youtube-transcript-extractor` (`searchQuery`, then `videoUrls`; inputs in `research/references/trend-scan.md`). Say the cost first; no other scraper. Record length, hook (first 30 s), when the first tool appears, roadmap timing, calls to action, what comments say is missing.
 - **Gaps:** what none of them show that this video can (real run, real numbers, full setup, free and paid path).
 - **Fact check:** every product claim against official pages, dated.
 

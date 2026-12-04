@@ -1,11 +1,6 @@
 ---
 name: packaging
-description: >
-  Titles, thumbnail briefs, 9:16 covers, descriptions, chapters, tags and subtitles for a
-  finished or planned video, podcast or post, using a three-stage packaging test and
-  title-pattern references.
-  Use for "write the title", "title options", "thumbnail idea / brief", "description", "tags",
-  "chapters", "is this title good", or after a video or short is built.
+description: Titles, thumbnail briefs, 9:16 covers, descriptions, chapters, tags and subtitles for a finished or planned video, podcast or post, using a three-stage packaging test and title-pattern references. Use for "write the title", "title options", "thumbnail idea / brief", "description", "tags", "chapters", "is this title good", or after a video or short is built.
 ---
 
 # Contentloop: packaging

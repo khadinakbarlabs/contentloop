@@ -3,7 +3,7 @@
 Add a date when you add a source. The research skill reads every section that has entries.
 
 ## Instagram creators
-## TikTok creators
+## TikTok search terms and hashtags
 ## YouTube channels
 ## YouTube search terms
 ## X accounts

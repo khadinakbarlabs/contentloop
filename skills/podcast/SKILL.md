@@ -1,10 +1,6 @@
 ---
 name: podcast
-description: >
-  Plans and packages podcast episodes (solo, interview or video podcast): topic and guest
-  research, episode outline or interview questions, intro script, show notes with chapters,
-  titles, and the best clip moments for shorts. Use for "podcast episode", "interview
-  questions", "show notes", "episode outline", "find clips in this episode".
+description: 'Plans and packages podcast episodes (solo, interview or video podcast): topic and guest research, episode outline or interview questions, intro script, show notes with chapters, titles, and the best clip moments for shorts. Use for "podcast episode", "interview questions", "show notes", "episode outline", "find clips in this episode".'
 ---
 
 # Contentloop: podcast

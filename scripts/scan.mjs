@@ -2,6 +2,7 @@
 // Contentloop scheduled scan: runs the scrapes listed in <profile home>/scan.json
 // and saves raw results for the research skill to analyse.
 // Safe for cron: no prompts, spend caps per job and per run, never prints secrets.
+// Runs only the actors in ALLOWED_ACTORS (scripts/lib.mjs) and only after the Apify key is verified.
 //
 // Usage:
 //   node scripts/scan.mjs --dry-run        show what would run and the max cost
@@ -12,7 +13,19 @@
 // Exit codes: 0 ok, 1 a job failed, 2 setup problem, 3 over the spend cap, 4 nothing to run.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { profileHome, loadEnvFile, apifyToken, apifyFetch, fetchWithTimeout, localDate, NO_KEY_HELP } from "./lib.mjs";
+import {
+  profileHome,
+  loadEnvFile,
+  apifyToken,
+  apifyFetch,
+  verifyApifyToken,
+  localDate,
+  isAllowedActor,
+  assertAllowedActor,
+  actorNotAllowedMessage,
+  resolveInputMacros,
+  NO_KEY_HELP,
+} from "./lib.mjs";
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -38,7 +51,7 @@ const today = localDate();
 
 const PLACEHOLDER = /<[^<>]{1,40}>/;
 const NAME_RE = /^[A-Za-z0-9_-]{1,40}$/;
-const TYPES = new Set(["apify", "github"]);
+const TYPES = new Set(["apify"]);
 const TERMINAL = new Set(["SUCCEEDED", "FAILED", "ABORTED", "TIMED-OUT"]);
 const MAX_WAIT_MS = 15 * 60 * 1000;
 const DEFAULT_TIMEOUT_SECS = 600;
@@ -64,25 +77,27 @@ for (const job of allJobs) {
   if (!NAME_RE.test(job.name || "")) fail(`Job name "${job.name}" must be letters, numbers, - or _ (max 40).`, 2);
   if (names.has(job.name)) fail(`Two jobs are named "${job.name}". Names must be unique.`, 2);
   names.add(job.name);
-  if (!TYPES.has(job.type)) fail(`Job "${job.name}" has type "${job.type}". Use "apify" or "github".`, 2);
+  if (job.type === "github") {
+    fail(`Job "${job.name}" has type "github", which was removed in 0.3.0. Use type "apify" with actor "khadinakbar/github-deep-scraper" (see templates/profile/scan.json).`, 2);
+  }
+  if (!TYPES.has(job.type)) fail(`Job "${job.name}" has type "${job.type}". Use "apify".`, 2);
+  if (!isAllowedActor(job.actor)) fail(actorNotAllowedMessage(job.actor, job.name), 2);
 }
 if (only && !names.has(only)) fail(`No job named "${only}" in scan.json.`, 2);
 
 const ready = [];
 const skipped = [];
 for (const job of allJobs.filter((j) => j.enabled !== false && (!only || j.name === only))) {
-  const text = JSON.stringify(job.input ?? job.queries ?? "");
+  const text = JSON.stringify(job.input ?? "");
   if (PLACEHOLDER.test(text)) skipped.push({ name: job.name, why: "still has a <placeholder>; fill it in scan.json" });
-  else if (job.type === "apify" && !(cents(job.maxUsd) >= 1)) skipped.push({ name: job.name, why: "needs maxUsd of at least 0.01" });
-  else if (job.type === "apify" && !/^[\w.-]+\/[\w.-]+$/.test(job.actor || "")) skipped.push({ name: job.name, why: 'actor must look like "owner/name"' });
+  else if (!(cents(job.maxUsd) >= 1)) skipped.push({ name: job.name, why: "needs maxUsd of at least 0.01" });
   else ready.push(job);
 }
 
-const apifyJobs = ready.filter((j) => j.type === "apify");
-const plannedCents = apifyJobs.reduce((sum, j) => sum + cents(j.maxUsd), 0);
+const plannedCents = ready.reduce((sum, j) => sum + cents(j.maxUsd), 0);
 
 console.log(`Contentloop scan, ${today}`);
-for (const j of ready) console.log(`  run   ${j.name}${j.type === "apify" ? ` (${j.actor}, max ${usd(cents(j.maxUsd))})` : ""}`);
+for (const j of ready) console.log(`  run   ${j.name} (${j.actor}, max ${usd(cents(j.maxUsd))})`);
 for (const s of skipped) console.log(`  skip  ${s.name}: ${s.why}`);
 console.log(`  max spend this run: ${usd(plannedCents)} (cap ${usd(runCapCents)})`);
 
@@ -96,7 +111,9 @@ if (!ready.length) {
 if (dryRun) process.exit(0);
 
 const token = apifyToken();
-if (apifyJobs.length && !token) fail(NO_KEY_HELP, 2);
+if (!token) fail(NO_KEY_HELP, 2);
+const key = await verifyApifyToken(token);
+if (!key.ok) fail(`Apify key check failed: ${key.why}\n\n${NO_KEY_HELP}`, 2);
 
 const outDir = join(home, "raw", today);
 mkdirSync(outDir, { recursive: true });
@@ -131,12 +148,14 @@ async function abortRun(runId) {
 }
 
 async function runApify(job) {
-  const actorPath = encodeURIComponent(job.actor.replace("/", "~"));
+  const actor = assertAllowedActor(job.actor, job.name); // second gate, right before the paid call
+  const actorPath = encodeURIComponent(actor.replace("/", "~"));
+  const input = resolveInputMacros(job.input ?? {});
   const timeoutSecs = Math.max(30, Math.min(Number(job.timeoutSecs) || DEFAULT_TIMEOUT_SECS, 3600));
   const cap = (cents(job.maxUsd) / 100).toFixed(2);
   const started = await apifyFetch(
     `/acts/${actorPath}/runs?waitForFinish=60&timeout=${timeoutSecs}&maxTotalChargeUsd=${cap}`,
-    { token, method: "POST", body: job.input },
+    { token, method: "POST", body: input },
   );
   let run = started.data;
   const deadline = Date.now() + MAX_WAIT_MS;
@@ -164,65 +183,32 @@ async function runApify(job) {
   return { status: run.status, items: Array.isArray(items) ? items : [], usd: runCostUsd(run), runId: run.id };
 }
 
-async function runGithub(job) {
-  const days = Math.max(1, Number(job.createdWithinDays) || 30);
-  const limit = Math.max(1, Math.min(Number(job.limit) || 15, 100));
-  const since = localDate(new Date(Date.now() - days * 864e5));
-  const headers = { Accept: "application/vnd.github+json", "User-Agent": "contentloop-scan" };
-  const ghToken = (process.env.GITHUB_TOKEN || "").trim();
-  if (ghToken) headers.Authorization = `Bearer ${ghToken}`;
-  const byRepo = new Map();
-  for (const q of job.queries || []) {
-    const url = `https://api.github.com/search/repositories?q=${encodeURIComponent(`${q} created:>${since}`)}&sort=stars&order=desc&per_page=${limit}`;
-    const res = await fetchWithTimeout(url, { headers });
-    if (res.status === 403 || res.status === 429) throw new Error(`GitHub rate limit for "${q}". Set GITHUB_TOKEN or scan fewer queries.`);
-    if (!res.ok) throw new Error(`GitHub ${res.status} for "${q}"`);
-    const data = await res.json();
-    for (const r of data.items || []) {
-      if (byRepo.has(r.full_name)) continue;
-      const ageDays = Math.max(1, (Date.now() - Date.parse(r.created_at)) / 864e5);
-      byRepo.set(r.full_name, {
-        query: q,
-        repo: r.full_name,
-        url: r.html_url,
-        description: r.description,
-        stars: r.stargazers_count,
-        createdAt: r.created_at,
-        starsPerDay: Math.round((r.stargazers_count / ageDays) * 10) / 10,
-      });
-    }
-    await sleep(1500);
-  }
-  const items = [...byRepo.values()].sort((a, b) => b.starsPerDay - a.starsPerDay);
-  return { status: "SUCCEEDED", items, usd: 0 };
-}
-
 const csvSafe = (s) => String(s).replace(/[,\r\n]/g, " ");
 const summary = { date: today, jobs: [], totalUsd: 0 };
 let spentCents = 0;
 
 for (const job of ready) {
-  if (job.type === "apify" && spentCents >= runCapCents) {
+  if (spentCents >= runCapCents) {
     summary.jobs.push({ name: job.name, status: "SKIPPED", error: "run spend cap reached" });
     console.log(`  skip  ${job.name}: run spend cap reached`);
     continue;
   }
   try {
-    const result = job.type === "github" ? await runGithub(job) : await runApify(job);
+    const result = await runApify(job);
     const ok = result.status === "SUCCEEDED";
     const file = join(outDir, `${job.name}${ok ? "" : ".partial"}.json`);
     writeFileSync(file, JSON.stringify(result.items, null, 2));
     spentCents += cents(result.usd);
     summary.totalUsd += result.usd;
     summary.jobs.push({ name: job.name, status: ok ? "SUCCEEDED" : "ERROR", runStatus: result.status, items: result.items.length, usd: result.usd });
-    if (job.type === "apify") appendFileSync(costsFile, `${today},scheduled-scan,apify,${csvSafe(job.name)},${result.items.length},${result.usd.toFixed(4)}\n`);
+    appendFileSync(costsFile, `${today},scheduled-scan,apify,${csvSafe(job.name)},${result.items.length},${result.usd.toFixed(4)}\n`);
     console.log(`  ${ok ? "done " : "error"} ${job.name}: ${result.items.length} items, ~$${result.usd.toFixed(3)} (${result.status})`);
-    if (job.type === "apify" && cents(result.usd) > cents(job.maxUsd)) console.log(`  warn  ${job.name} cost more than its maxUsd; check the actor's pricing.`);
+    if (cents(result.usd) > cents(job.maxUsd)) console.log(`  warn  ${job.name} cost more than its maxUsd; check the actor's pricing.`);
   } catch (e) {
     const spent = Number(e.usd || 0);
     spentCents += cents(spent);
     summary.totalUsd += spent;
-    if (job.type === "apify" && spent) appendFileSync(costsFile, `${today},scheduled-scan,apify,${csvSafe(job.name)}-failed,0,${spent.toFixed(4)}\n`);
+    if (spent) appendFileSync(costsFile, `${today},scheduled-scan,apify,${csvSafe(job.name)}-failed,0,${spent.toFixed(4)}\n`);
     summary.jobs.push({ name: job.name, status: "ERROR", error: e.message, usd: spent });
     console.log(`  error ${job.name}: ${e.message}`);
   }

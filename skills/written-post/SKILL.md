@@ -1,10 +1,6 @@
 ---
 name: written-post
-description: >
-  Writes text-first content from a research topic or a finished piece: X threads and X
-  articles, LinkedIn posts, Threads and Bluesky posts, Reddit posts, and blog or SEO articles.
-  Use for "write a thread", "X article", "LinkedIn post", "blog post", "SEO article", "Reddit
-  post", "turn this video into a post", or when a topic is better read than watched.
+description: 'Writes text-first content from a research topic or a finished piece: X threads and X articles, LinkedIn posts, Threads and Bluesky posts, Reddit posts, and blog or SEO articles. Use for "write a thread", "X article", "LinkedIn post", "blog post", "SEO article", "Reddit post", "turn this video into a post", or when a topic is better read than watched.'
 ---
 
 # Contentloop: written post

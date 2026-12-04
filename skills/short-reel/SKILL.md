@@ -1,16 +1,11 @@
 ---
 name: short-reel
-description: >
-  Makes a vertical short (YouTube Shorts, Instagram Reels, TikTok, X, LinkedIn or Facebook
-  video) from a picked topic: real test, ~150-word script in a proven format with scored
-  hooks, then either a filming plan, a code-built video (HyperFrames or Remotion) at
-  1080×1920, or an editor brief. Use for "new short", "new reel", "TikTok about <topic>",
-  "make a short about <topic>", "turn this video or podcast clip into a short".
+description: 'Makes a vertical short (YouTube Shorts, Instagram Reels, TikTok, X, LinkedIn or Facebook video) from a picked topic: real test, ~150-word script in a proven format with scored hooks, then either a filming plan, a code-built video (HyperFrames or Remotion) at 1080×1920, or an editor brief. Use for "new short", "new reel", "TikTok about X", "make a short about X", "turn this video or podcast clip into a short".'
 ---
 
 # Contentloop: short / reel
 
-No topic given → run `research` first and wait for the pick. Read `profile.md` and `lessons.md` before anything else. Work in `<workspace>/Shorts/short-NN-<topic>/` and keep `STATUS.md` current.
+No topic given → run `research` first and wait for the pick. Read `profile.md` and `lessons.md` before anything else. Work in `<workspace>/Shorts/short-NN-X/` and keep `STATUS.md` current.
 
 ## Flow and stops
 
@@ -49,7 +44,7 @@ What high-performing short-form reels share (measured): `references/reel-teardow
 ## Folder
 
 ```
-<workspace>/Shorts/short-NN-<topic>/
+<workspace>/Shorts/short-NN-X/
   SCRIPT.md  STATUS.md  POST-COPY.md
   1-<platform>/        first version; holds the real assets/
   2-<platform>/        other versions link to ../1-<platform>/assets

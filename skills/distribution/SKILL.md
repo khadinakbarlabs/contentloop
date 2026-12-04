@@ -1,11 +1,6 @@
 ---
 name: distribution
-description: >
-  Post copy for a finished piece: captions for Instagram, TikTok, YouTube, X, LinkedIn,
-  Facebook, Threads, Bluesky and Pinterest, pinned comments, replies to keyword comments, DM
-  kit, a repurpose plan, and which file goes on which platform.
-  Use for "write the caption", "post copy", "pinned comment", "what do I reply when they comment
-  X", "X post for this", "DM message", or after a short or video is rendered.
+description: 'Post copy for a finished piece: captions for Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky and Pinterest, pinned comments, replies to keyword comments, DM kit, a repurpose plan, and which file goes on which platform. Use for "write the caption", "post copy", "pinned comment", "what do I reply when they comment X", "X post for this", "DM message", or after a short or video is rendered.'
 ---
 
 # Contentloop: distribution
