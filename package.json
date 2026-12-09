@@ -1,12 +1,59 @@
 {
   "name": "contentloop",
-  "version": "0.3.0",
-  "private": true,
-  "description": "Contentloop plugin scripts and tests. No dependencies.",
+  "version": "0.4.0",
+  "description": "An AI content team in one plugin: Apify research, every content type, post copy, client finding with VibeLeads and a learning loop. Works in Claude Code, Codex, Gemini CLI and any agent that reads AGENTS.md.",
+  "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=18" },
+  "bin": {
+    "contentloop": "scripts/contentloop.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": "github:khadinakbarlabs/contentloop",
+  "homepage": "https://github.com/khadinakbarlabs/contentloop",
+  "bugs": "https://github.com/khadinakbarlabs/contentloop/issues",
+  "author": "Khadin Akbar (https://github.com/khadinakbarlabs)",
+  "files": [
+    "scripts/",
+    "skills/",
+    "templates/",
+    ".claude-plugin/",
+    ".codex-plugin/",
+    ".agents/",
+    "plugin.json",
+    "gemini-extension.json",
+    "GEMINI.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    ".env.example"
+  ],
+  "keywords": [
+    "content",
+    "creator",
+    "youtube",
+    "shorts",
+    "reels",
+    "tiktok",
+    "podcast",
+    "newsletter",
+    "research",
+    "apify",
+    "vibeleads",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "ai-agent"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check scripts/lib.mjs && node --check scripts/scan.mjs && node --check scripts/check-setup.mjs"
+    "check": "node --check scripts/lib.mjs && node --check scripts/doctor.mjs && node --check scripts/setup.mjs && node --check scripts/contentloop.mjs && node --check scripts/scan.mjs && node --check scripts/check-setup.mjs",
+    "doctor": "node scripts/contentloop.mjs doctor"
   }
 }

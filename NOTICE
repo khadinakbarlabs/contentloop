@@ -1,0 +1,12 @@
+Contentloop
+Copyright 2026 Khadin Akbar
+
+Licensed under the MIT License (see LICENSE).
+
+Research runs through the Apify CLI (https://github.com/apify/apify-cli, Apache License 2.0) and the
+Apify API with the user's own Apify account. The CLI is called, not bundled.
+
+Code-built videos can use HyperFrames (https://github.com/heygen-com/hyperframes, Apache License 2.0),
+called through its CLI and not bundled.
+
+See THIRD_PARTY_NOTICES.md for the services and tools Contentloop works with.

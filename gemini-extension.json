@@ -1,6 +1,6 @@
 {
   "name": "contentloop",
-  "version": "0.3.0",
-  "description": "An AI content team: scheduled trend research, every major content type, packaging, post copy and a learning loop.",
-  "contextFileName": "AGENTS.md"
+  "version": "0.4.0",
+  "description": "An AI content team: Apify research (Apify CLI login), every content type, post copy, client finding with VibeLeads and a learning loop.",
+  "contextFileName": "GEMINI.md"
 }

@@ -1,22 +1,29 @@
 {
   "name": "contentloop",
-  "version": "0.3.0",
-  "description": "An AI content team in one plugin: scheduled trend research with Apify, then YouTube videos, Shorts, Reels, TikToks, podcasts, carousels, threads, blog posts and newsletters, with titles, post copy and a learning loop.",
-  "author": { "name": "Khadin Akbar", "url": "https://khadinakbar.com" },
+  "version": "0.4.0",
+  "description": "An AI content team in one plugin: trend research with your own Apify account (log in once with the Apify CLI), then YouTube videos, Shorts, Reels, TikToks, podcasts, carousels, threads, blog posts and newsletters, with titles, post copy, comment-to-DM follow-ups, client finding with VibeLeads and a learning loop. It stops for your OK before anything costs money or goes public.",
+  "author": {
+    "name": "Khadin Akbar",
+    "url": "https://khadinakbar.com"
+  },
   "homepage": "https://github.com/khadinakbarlabs/contentloop",
   "license": "MIT",
   "skills": "./skills/",
   "interface": {
     "displayName": "Contentloop",
     "shortDescription": "Research, make, post content",
-    "longDescription": "Finds what is trending in your niche on a schedule, then helps you make any kind of content from it: long videos, shorts, podcasts, carousels, written posts and newsletters. It writes titles and post copy, and checks results a week later so the next topic is better. You add your own Apify API key first; research runs only on six Apify actors made for Contentloop, paid by your own Apify account. It stops for your OK before anything costs money or goes public.",
+    "longDescription": "Finds what is trending in your niche on a schedule, then helps you make any kind of content from it: long videos, shorts, podcasts, carousels, written posts and newsletters. It writes titles and post copy, follows up on comment-keyword DMs, finds clients with VibeLeads, and checks results a week later so the next topic is better. Research needs the Apify CLI: you log in once with  apify login  (your browser opens, no key to paste). Research runs only on six Apify actors made for Contentloop, paid by your own Apify account. It stops for your OK before anything costs money or goes public.",
     "developerName": "Khadin Akbar",
     "category": "Productivity",
-    "capabilities": ["Interactive", "Read", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
     "defaultPrompt": [
       "Set up Contentloop for my channel.",
       "Find me 5 to 10 topics for my next short.",
-      "Turn my latest video into a thread, a carousel and a newsletter."
+      "Find me 10 local businesses that need short videos."
     ]
   }
 }

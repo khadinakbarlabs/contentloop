@@ -31,7 +31,7 @@ For each row in `posted.md` past its due date and not yet checked, pull numbers 
 | Podcast host or blog analytics | downloads, listen-through, page views, time on page |
 | The user | anything a tool cannot reach (pasted numbers or screenshots) |
 
-Reading a signed-in dashboard is read-only: change no setting there. Scrapes need the Apify key check to pass first, run under the research cap and are logged in `costs.csv`. No other scraper or actor.
+Reading a signed-in dashboard is read-only: change no setting there. Scrapes need the Apify login check (`contentloop doctor`) to pass first, run under the research cap and are logged in `costs.csv`. No other scraper or actor.
 
 ## 4. Read the result
 

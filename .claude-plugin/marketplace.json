@@ -5,15 +5,17 @@
     "url": "https://khadinakbar.com"
   },
   "metadata": {
-    "description": "Contentloop: an AI content team plugin. Research with your own Apify key, then make, package and post content.",
-    "version": "0.3.0"
+    "description": "Contentloop: an AI content team plugin. Log in to Apify once, then research, make, package and post content, and find clients with VibeLeads.",
+    "version": "0.4.0"
   },
   "plugins": [
     {
       "name": "contentloop",
       "source": "./",
       "description": "An AI content team in one plugin: scheduled trend research, every major content type, packaging, post copy and a learning loop.",
-      "version": "0.3.0"
+      "version": "0.4.0",
+      "homepage": "https://github.com/khadinakbarlabs/contentloop",
+      "license": "MIT"
     }
   ]
 }

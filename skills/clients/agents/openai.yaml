@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find Clients"
+  short_description: "Businesses that need your content, with VibeLeads"
+  default_prompt: "Use $clients to find 10 local businesses that need short videos."

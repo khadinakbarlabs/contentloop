@@ -2,7 +2,7 @@
 // Contentloop scheduled scan: runs the scrapes listed in <profile home>/scan.json
 // and saves raw results for the research skill to analyse.
 // Safe for cron: no prompts, spend caps per job and per run, never prints secrets.
-// Runs only the actors in ALLOWED_ACTORS (scripts/lib.mjs) and only after the Apify key is verified.
+// Runs only the actors in RESEARCH_ACTORS (scripts/lib.mjs) and only with a working Apify CLI login.
 //
 // Usage:
 //   node scripts/scan.mjs --dry-run        show what would run and the max cost
@@ -16,15 +16,15 @@ import { join } from "node:path";
 import {
   profileHome,
   loadEnvFile,
-  apifyToken,
+  apifyLoginToken,
   apifyFetch,
   verifyApifyToken,
   localDate,
-  isAllowedActor,
+  isResearchActor,
   assertAllowedActor,
   actorNotAllowedMessage,
   resolveInputMacros,
-  NO_KEY_HELP,
+  NO_LOGIN_HELP,
 } from "./lib.mjs";
 
 const args = process.argv.slice(2);
@@ -81,7 +81,7 @@ for (const job of allJobs) {
     fail(`Job "${job.name}" has type "github", which was removed in 0.3.0. Use type "apify" with actor "khadinakbar/github-deep-scraper" (see templates/profile/scan.json).`, 2);
   }
   if (!TYPES.has(job.type)) fail(`Job "${job.name}" has type "${job.type}". Use "apify".`, 2);
-  if (!isAllowedActor(job.actor)) fail(actorNotAllowedMessage(job.actor, job.name), 2);
+  if (!isResearchActor(job.actor)) fail(actorNotAllowedMessage(job.actor, job.name), 2);
 }
 if (only && !names.has(only)) fail(`No job named "${only}" in scan.json.`, 2);
 
@@ -110,10 +110,11 @@ if (!ready.length) {
 }
 if (dryRun) process.exit(0);
 
-const token = apifyToken();
-if (!token) fail(NO_KEY_HELP, 2);
+const login = apifyLoginToken();
+if (!login.ok) fail(`Apify login check failed: ${login.why}\n\n${NO_LOGIN_HELP}`, 2);
+const token = login.token;
 const key = await verifyApifyToken(token);
-if (!key.ok) fail(`Apify key check failed: ${key.why}\n\n${NO_KEY_HELP}`, 2);
+if (!key.ok) fail(`Apify login check failed: ${key.why}\n\n${NO_LOGIN_HELP}`, 2);
 
 const outDir = join(home, "raw", today);
 mkdirSync(outDir, { recursive: true });

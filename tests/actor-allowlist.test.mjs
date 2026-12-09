@@ -1,6 +1,7 @@
-// Contentloop runs only Khadin Akbar's six Apify actors. These tests check the allowlist
-// in code, in scan.mjs / check-setup.mjs (as child processes), and in every shipped file.
-// No network: every child process runs with an empty APIFY_TOKEN and a temp profile home.
+// Contentloop researches only with Khadin Akbar's six Apify actors (VibeLeads is allowed only for
+// client finding). These tests check the allowlist in code, in scan.mjs / check-setup.mjs (as child
+// processes), and in every shipped file.
+// No network: every child process uses a fake, logged-out Apify CLI and a temp profile home.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -10,7 +11,10 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   ALLOWED_ACTORS,
+  RESEARCH_ACTORS,
+  LEADS_ACTOR,
   isAllowedActor,
+  isResearchActor,
   assertAllowedActor,
   normalizeActorId,
   resolveInputMacros,
@@ -20,6 +24,7 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SCAN = join(ROOT, "scripts", "scan.mjs");
 const CHECK = join(ROOT, "scripts", "check-setup.mjs");
+const FAKE_APIFY = join(ROOT, "tests", "fixtures", "fake-apify.mjs");
 
 const EXPECTED = [
   "khadinakbar/instagram-reels-scraper",
@@ -41,7 +46,7 @@ function tempHome() {
 }
 
 function run(script, args, home) {
-  const env = { ...process.env, CONTENTLOOP_HOME: home, APIFY_TOKEN: "" };
+  const env = { ...process.env, CONTENTLOOP_HOME: home, CONTENTLOOP_APIFY_BIN: FAKE_APIFY, FAKE_APIFY_MODE: "logged-out" };
   const res = spawnSync(process.execPath, [script, ...args], { env, encoding: "utf8", timeout: 30_000 });
   return { code: res.status, out: `${res.stdout}\n${res.stderr}` };
 }
@@ -71,10 +76,21 @@ const job = (actor, extra = {}) => ({
   ...extra,
 });
 
-test("ALLOWED_ACTORS is exactly the six khadinakbar actors and cannot be changed at run time", () => {
-  assert.deepEqual([...ALLOWED_ACTORS], EXPECTED);
-  assert.ok(Object.isFrozen(ALLOWED_ACTORS));
-  assert.throws(() => ALLOWED_ACTORS.push("someone/else"), TypeError);
+test("RESEARCH_ACTORS is exactly the six khadinakbar actors; ALLOWED_ACTORS adds only VibeLeads; neither can change", () => {
+  assert.deepEqual([...RESEARCH_ACTORS], EXPECTED);
+  assert.equal(LEADS_ACTOR, "khadinakbar/vibeleads");
+  assert.deepEqual([...ALLOWED_ACTORS], [...EXPECTED, "khadinakbar/vibeleads"]);
+  for (const list of [RESEARCH_ACTORS, ALLOWED_ACTORS]) {
+    assert.ok(Object.isFrozen(list));
+    assert.throws(() => list.push("someone/else"), TypeError);
+  }
+});
+
+test("VibeLeads is allowed for client finding but is not a research actor", () => {
+  assert.equal(isAllowedActor("khadinakbar/vibeleads"), true);
+  assert.equal(isAllowedActor("KhadinAkbar~VibeLeads"), true);
+  assert.equal(isResearchActor("khadinakbar/vibeleads"), false);
+  assert.throws(() => assertAllowedActor("khadinakbar/vibeleads", "leads"), /does not belong in a research scan/);
 });
 
 test("isAllowedActor accepts the six in slash, tilde and mixed case form", () => {
@@ -90,7 +106,7 @@ test("isAllowedActor rejects old third-party actors, look-alikes, raw ids and em
   const bad = [
     ...OLD_ACTORS,
     "khadinakbar/instagram-trending-reels-scraper",
-    "khadinakbar/vibeleads",
+    "khadinakbar/vibeleads-v2",
     "khadinakbar/google-trends-scraper-v2",
     "evil/khadinakbar/google-trends-scraper",
     "notkhadinakbar/google-trends-scraper",
@@ -111,6 +127,7 @@ test("assertAllowedActor throws a clear message naming the job and every allowed
       assert.match(err.message, /Job "tiktok" uses actor "clockworks\/tiktok-scraper"/);
       assert.match(err.message, /only runs these Apify actors/);
       for (const id of EXPECTED) assert.ok(err.message.includes(id), id);
+      assert.ok(!err.message.includes("vibeleads"), "VibeLeads is not offered for research");
       return true;
     },
   );
@@ -226,27 +243,30 @@ test("scan.mjs accepts allowed actors in tilde form and plans their caps", () =>
   }
 });
 
-test("scan.mjs will not run without an Apify key and says how to add one", () => {
+test("scan.mjs will not run without an Apify CLI login and says how to log in", () => {
   const home = tempHome();
   try {
     const config = writeConfig(home, [job("khadinakbar/google-trends-scraper")]);
     const { code, out } = run(SCAN, ["--config", config], home);
     assert.equal(code, 2);
-    assert.match(out, /needs your Apify API key/);
+    assert.match(out, /Apify login check failed: not logged in/);
+    assert.match(out, /apify login/);
+    assert.doesNotMatch(out, /APIFY_TOKEN=/);
     assert.equal(exists(join(home, "raw")), false, "nothing saved");
   } finally {
     rmSync(home, { recursive: true, force: true });
   }
 });
 
-test("check-setup.mjs is not ready without a key and flags a scan.json with another actor", () => {
+test("check-setup.mjs is not ready without an Apify login and flags a scan.json with another actor", () => {
   const home = tempHome();
   try {
     mkdirSync(home, { recursive: true });
     writeConfig(home, [job("clockworks/tiktok-scraper", { name: "tiktok" })]);
     const { code, out } = run(CHECK, [], home);
     assert.equal(code, 1);
-    assert.match(out, /NEED Apify API key: APIFY_TOKEN is not set/);
+    assert.match(out, /OK   Apify CLI: apify-cli 1\.13\.0/);
+    assert.match(out, /NEED Apify login: not logged in/);
     assert.match(out, /NEED Scan config: jobs tiktok use an actor Contentloop does not run/);
     assert.match(out, /Nothing else runs until they are OK/);
   } finally {

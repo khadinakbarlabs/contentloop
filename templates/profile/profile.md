@@ -1,7 +1,7 @@
 # Contentloop profile
 
 Private. Lives in your profile home (default `~/.contentloop/`), never in the plugin repo.
-No API keys here: keys go in environment variables or `<profile home>/.env`.
+No API keys here. Apify uses your `apify login`; other keys go in environment variables or `<profile home>/.env`.
 
 ## Who
 - name:
@@ -25,7 +25,7 @@ Delete the rows you do not use.
 
 ## How pieces get made
 - make: film (I record myself) / build (code-built video) / editor (I brief a human editor)
-- video engine (if build): HyperFrames / Remotion / other
+- video engine (if build): HyperFrames / MotionFrames (animated) / Remotion / other
 - voice: my own / cloned voice (provider + voice name) / text-to-speech / none
 - on camera: face / avatar / faceless
 
@@ -34,7 +34,7 @@ Delete the rows you do not use.
 - handoff: (where progress notes go, or "none")
 
 ## Research
-- Apify: APIFY_TOKEN env var (required, checked first) / also an Apify MCP connector (same six actors only)
+- Apify: Apify CLI login (`apify login`, required, checked first) / also an Apify MCP connector (same six actors only)
 - schedule: off / daily / weekly (day + time) — see the schedule skill
 - spend caps: research $ per run, voice $ per piece, other $ per piece
 

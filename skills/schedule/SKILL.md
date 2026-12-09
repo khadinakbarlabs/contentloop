@@ -11,7 +11,7 @@ Two parts run on a timer:
 
 ## Before turning it on
 
-1. `node <plugin root>/scripts/check-setup.mjs` must say Ready. Timers do not read the shell profile, so the key must be in `<profile home>/.env` (`chmod 600`). Tell the user how; never write the key yourself.
+1. `node <plugin root>/scripts/contentloop.mjs doctor` must say Ready. Timers run as the same user, so they use the same `apify login`: no key file is needed. If the timer runs on another machine or account, that account must run `apify login` once too. Never write a key yourself.
 2. `node <plugin root>/scripts/scan.mjs --dry-run` must list at least one job, with no skips the user cares about.
 3. Say the max cost per run (from the dry run) times runs per month, and get a yes.
 

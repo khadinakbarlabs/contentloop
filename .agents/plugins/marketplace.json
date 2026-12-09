@@ -1,0 +1,20 @@
+{
+  "name": "contentloop",
+  "interface": {
+    "displayName": "Contentloop"
+  },
+  "plugins": [
+    {
+      "name": "contentloop",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
