@@ -1,6 +1,6 @@
 ---
 name: distribution
-description: 'Post copy for a finished piece: captions for Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky and Pinterest, pinned comments, replies to keyword comments, DM kit, a repurpose plan, and which file goes on which platform. Use for "write the caption", "post copy", "pinned comment", "what do I reply when they comment X", "X post for this", "DM message", or after a short or video is rendered.'
+description: 'Post copy for a finished piece: captions for Instagram, TikTok, YouTube, X, LinkedIn, Facebook, Threads, Bluesky and Pinterest, pinned comments, replies to keyword comments, DM kit, a repurpose plan, and which file goes on which platform. Use for "write the caption", "post copy", "pinned comment", "what do I reply when they comment X", "X post for this", "DM message", "who didn''t get the DM", "check the comment DMs", or after a short or video is rendered or goes live.'
 ---
 
 # Contentloop: distribution
@@ -33,6 +33,10 @@ Order: full video link (if one exists) → guide or doc → sign-up or free-cred
 - 3 reply variants to rotate for "comment WORD", each ending in a question that keeps the thread going.
 - DM kit for platforms with DMs: the first message (what they asked for + the one link), a follow-up for no reply, and an answer for "it didn't work".
 - Remind the user to set up the auto-reply before posting, if they use one.
+
+## After posting: comment-to-DM follow-up
+
+A post with "comment KEYWORD" needs a check every 1–2 days for 7 days: auto-replies can miss people. Follow `references/comment-dm-followup.md`: confirm the automation (Instagram + Facebook, guide link in the first message), list keyword commenters, and before any DM search each name in `instagram.com/direct` (the search box) and open the thread. Never trust Business Suite's "Send message" button or a missing inbox row; treat a public "Sent! Check your DMs" reply as true; never send a second private reply to the same comment. Draft DMs only for followers who asked and surely have no guide, default to not sending when unsure, and log everyone in `DM-LOG.md`. The user sends each DM.
 
 ## Repurpose plan (when asked "where else can this go")
 

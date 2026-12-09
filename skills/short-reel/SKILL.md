@@ -16,10 +16,11 @@ No topic given → run `research` first and wait for the pick. Read `profile.md`
 5. **Script** (~150 words for ~50 s) + shot list, numbers tagged [REAL]. Show the style note, hook table and script together. Ask which versions to make unless the profile sets a default. (STOP 2)
 6. **Make it**, by the profile's `make` setting:
    - **film:** a filming plan: script split into takes, teleprompter text, shot list with framing (face, screen, b-roll), on-screen text per shot, edit notes (cut points, captions, sound effects). The user films; then offer to write captions from their transcript.
-   - **build:** voice per the profile under the voice cap, transcribe for word times, build in the profile's engine (HyperFrames `hyperframes` skill by default, or Remotion). Check, snapshot, open the preview. (STOP 3: preview)
+   - **build:** voice per the profile under the voice cap, transcribe for word times, build in the profile's engine (HyperFrames `hyperframes` skill by default; [MotionFrames](https://github.com/khadinakbarlabs/motionframes) for animated cartoon shorts; or Remotion). Check, snapshot, open the preview. (STOP 3: preview)
    - **editor:** an edit brief: script, shot list, timing, caption style, references, deliverables and sizes.
 7. **Render** (build mode) only on the user's "render". Verify.
 8. Hand to `packaging` (title + cover) and `distribution` (post copy) if asked.
+9. **After it goes live** with a "comment KEYWORD" call to action: run the comment-to-DM follow-up every 1–2 days for 7 days (`distribution` → `references/comment-dm-followup.md`), logged in `DM-LOG.md`.
 
 ## Formats
 
@@ -45,7 +46,7 @@ What high-performing short-form reels share (measured): `references/reel-teardow
 
 ```
 <workspace>/Shorts/short-NN-X/
-  SCRIPT.md  STATUS.md  POST-COPY.md
+  SCRIPT.md  STATUS.md  POST-COPY.md  DM-LOG.md
   1-<platform>/        first version; holds the real assets/
   2-<platform>/        other versions link to ../1-<platform>/assets
   renders/             finished MP4s and covers only

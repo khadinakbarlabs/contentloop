@@ -1,25 +1,25 @@
 ---
 name: onboarding
-description: 'First-run setup and later updates for Contentloop: gets and checks the Apify API key first, then asks about channels, content types, niche, sources, voice, how pieces get made, stops, spend caps and the research schedule, and saves a private profile every branch reads. Use when no Contentloop profile exists, or the user says "set up Contentloop", "add a creator to my sources", "change my spend cap", "change my schedule", "update my profile", "add a topic".'
+description: 'First-run setup and later updates for Contentloop: gets the Apify CLI installed and logged in first, then asks about channels, content types, niche, sources, voice, how pieces get made, stops, spend caps and the research schedule, and saves a private profile every branch reads. Use when no Contentloop profile exists, or the user says "set up Contentloop", "add a creator to my sources", "change my spend cap", "change my schedule", "update my profile", "add a topic".'
 ---
 
 # Contentloop: onboarding and profile
 
 Profile home = `$CONTENTLOOP_HOME` if set, else `~/.contentloop/`. Templates: `<plugin root>/templates/profile/`.
 
-## Step 0: the Apify key (required before anything else)
+## Step 0: the Apify CLI login (required before anything else)
 
-Contentloop's research runs on Apify, using six Apify actors made for it (listed in `research/references/trend-scan.md`). The user's own Apify key pays for them. Set it up before any other question, every time onboarding runs.
+Contentloop's research runs on Apify, using six Apify actors made for it (listed in `research/references/trend-scan.md`). The user's own Apify account pays for them. Access comes only from the **Apify CLI login**: no API key is copied, pasted or saved by hand. Do this before any other question, every time onboarding runs.
 
-1. Run `node <plugin root>/scripts/check-setup.mjs`.
-2. Apify line OK → say "Your Apify key works" and go on.
-3. Apify line NEED → explain in plain words, then wait:
+1. Run `node <plugin root>/scripts/contentloop.mjs doctor`.
+2. Apify CLI and Apify login lines OK → say "You're logged in to Apify as <account>" and go on.
+3. Apify CLI line NEED → explain in plain words, then wait:
    - Apify is the service that collects public posts, trends and transcripts for research. New accounts get free monthly credit. The default weekly scan is capped at $1.00, because every job and the whole scan have dollar caps.
    - Sign up: https://apify.com?fpr=khadin (affiliate link; plain https://apify.com works too).
-   - Copy the key from Apify Console → Settings → API & Integrations.
-   - Save it in a shell profile (`export APIFY_TOKEN="…"`) or in `<profile home>/.env` with `chmod 600`. Scheduled scans need the `.env` file, because timers do not read the shell profile.
-   - **Do not paste the key into this chat.** If the user pastes it anyway: do not repeat it, do not write it into any file for them, tell them to save it themselves and rotate it in Apify Console.
-4. Re-run the check. Continue only when the Apify line is OK. An Apify MCP connector does not replace this step: the key must be set and working first.
+   - Install the CLI with the command the doctor printed (`brew install apify-cli`, or `npm install -g apify-cli`), or run `node <plugin root>/scripts/contentloop.mjs setup`, which installs it when it can.
+4. Apify login line NEED → ask the user to run `apify login` **in their own terminal**. Their browser opens; they sign in and approve. Nothing is typed into this chat. (In a terminal you control with a real keyboard, `contentloop setup` opens it for them.)
+   - **Never ask for an API key.** If the user pastes one anyway: do not repeat it or save it, tell them to rotate it in Apify Console, and go back to `apify login`.
+5. Re-run the doctor. Continue only when both Apify lines are OK. An Apify MCP connector does not replace this step.
 
 In a sandboxed app that cannot read the home folder (for example Cowork), put the profile folder in the working folder and set `CONTENTLOOP_HOME` to it.
 
@@ -62,7 +62,7 @@ Ask in short rounds: at most 4 questions each, choices where possible, the recom
 | `costs.csv` | header `date,piece,service,what,units,usd` |
 
 Then:
-1. Run `node <plugin root>/scripts/scan.mjs --dry-run` and show which jobs will run and the max cost. Fix anything it skips.
+1. Run `node <plugin root>/scripts/contentloop.mjs scan --dry-run` and show which jobs will run and the max cost. Fix anything it skips.
 2. Show the finished `profile.md` and get a yes.
 3. If a schedule was picked, hand over to the `schedule` skill to turn it on.
 4. Offer the first research run now.
@@ -73,5 +73,5 @@ Change only the field asked for. Show before and after. A new source goes into `
 
 ## Rules
 
-- Keys, passwords and tokens never go in the profile, a script, a draft or the chat. Only the variable name is recorded.
+- Keys, passwords and tokens never go in the profile, a script, a draft or the chat. Apify access is the CLI login only.
 - The profile is private and is never committed to the plugin's repository.
